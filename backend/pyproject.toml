@@ -1,0 +1,6 @@
+[project]
+name = "trolleymuse-api"
+description = "Backend for the TrolleyMuse conversational shopping assistant"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = []
