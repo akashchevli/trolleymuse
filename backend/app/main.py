@@ -1,6 +1,7 @@
 from fastapi import FastAPI
 
 from app.api.health import router as health_router
+from app.api.products import router as products_router
 
 app = FastAPI(
     title="TrolleyMuse API",
@@ -9,3 +10,4 @@ app = FastAPI(
 )
 
 app.include_router(health_router, tags=["Health"])
+app.include_router(products_router)
