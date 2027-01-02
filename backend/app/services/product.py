@@ -43,6 +43,26 @@ async def search_products(db: AsyncSession, filters: ProductFilters) -> list[Pro
         else:
             stmt = stmt.where(Product.stock_quantity == 0)
 
+    boolean_attributes = {
+        "wireless": filters.wireless,
+        "noise_cancellation": filters.noise_cancellation,
+        "mechanical": filters.mechanical,
+        "backlight": filters.backlight,
+        "gps": filters.gps,
+    }
+    for key, value in boolean_attributes.items():
+        if value is not None:
+            stmt = stmt.where(Product.attributes.contains({key: value}))
+
+    numeric_attributes = {
+        "battery_hours": filters.min_battery_hours,
+        "ram_gb": filters.min_ram_gb,
+        "storage_gb": filters.min_storage_gb,
+    }
+    for key, minimum in numeric_attributes.items():
+        if minimum is not None:
+            stmt = stmt.where(Product.attributes[key].as_integer() >= minimum)
+
     sort_columns = {
         "price": Product.price,
         "rating": Product.rating,

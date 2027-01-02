@@ -18,6 +18,15 @@ class ProductFilters(BaseModel):
 
     in_stock: bool | None = None
 
+    wireless: bool | None = None
+    noise_cancellation: bool | None = None
+    min_battery_hours: int | None = Field(default=None, ge=0)
+    min_ram_gb: int | None = Field(default=None, ge=0)
+    min_storage_gb: int | None = Field(default=None, ge=0)
+    mechanical: bool | None = None
+    backlight: bool | None = None
+    gps: bool | None = None
+
     sort_by: Literal["price", "rating", "name"] = "name"
     sort_order: Literal["asc", "desc"] = "asc"
 
