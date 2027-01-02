@@ -20,5 +20,6 @@ session_factory = async_sessionmaker(
 
 
 async def get_db() -> AsyncGenerator[AsyncSession, None]:
+    """Yield a request-scoped session. The caller handles commits."""
     async with session_factory() as session:
         yield session

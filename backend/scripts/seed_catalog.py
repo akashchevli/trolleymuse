@@ -12,6 +12,7 @@ DATA = Path(__file__).resolve().parents[1] / "data"
 
 
 async def seed_catalog() -> None:
+    """Add missing sample categories and products without changing existing rows."""
     categories = json.loads((DATA / "categories.json").read_text(encoding="utf-8"))
     products = json.loads((DATA / "products.json").read_text(encoding="utf-8"))
 
@@ -19,7 +20,6 @@ async def seed_catalog() -> None:
         raise ValueError("Sample product names must be unique")
 
     async with session_factory.begin() as session:
-        # Serialize concurrent seed runs since the catalog has no unique SKU.
         await session.execute(text("SELECT pg_advisory_xact_lock(740215)"))
         by_slug = {c.slug: c for c in await session.scalars(select(Category))}
         added_categories = 0
@@ -32,7 +32,6 @@ async def seed_catalog() -> None:
 
         await session.flush()
 
-        # Match by category and name. Leave existing prices and inventory alone.
         names = [p["name"] for p in products]
         query = select(Product.category_id, Product.name).where(Product.name.in_(names))
         existing = set(await session.execute(query))

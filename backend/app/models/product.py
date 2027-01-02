@@ -24,6 +24,8 @@ from .category import Category
 
 
 class Product(Base):
+    """A catalog item with category-specific specs stored in attributes."""
+
     __tablename__ = "products"
 
     __table_args__ = (

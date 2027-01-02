@@ -7,6 +7,7 @@ from app.schemas.product import ProductFilters
 
 
 async def search_products(db: AsyncSession, filters: ProductFilters) -> list[Product]:
+    """Return one page of active products with their categories."""
     stmt = (
         select(Product)
         .options(joinedload(Product.category))

@@ -5,6 +5,8 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 
 class ProductFilters(BaseModel):
+    """Filter by category slug, inclusive price range and availability."""
+
     search: str | None = Field(default=None, max_length=150)
     category: str | None = Field(default=None, max_length=100)
     brand: str | None = Field(default=None, max_length=100)
