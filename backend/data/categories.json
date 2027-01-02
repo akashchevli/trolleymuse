@@ -1,0 +1,22 @@
+[
+  {
+    "name": "Headphones",
+    "slug": "headphones"
+  },
+  {
+    "name": "Laptops",
+    "slug": "laptops"
+  },
+  {
+    "name": "Smartphones",
+    "slug": "smartphones"
+  },
+  {
+    "name": "Smartwatches",
+    "slug": "smartwatches"
+  },
+  {
+    "name": "Keyboards",
+    "slug": "keyboards"
+  }
+]
